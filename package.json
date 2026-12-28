@@ -1,0 +1,86 @@
+{
+  "name": "jr-pro-bygg-narzedzia",
+  "productName": "JR PRO Bygg Narzedzia",
+  "version": "1.2.0",
+  "description": "Narzędzia, wzory umów i pism – JR Pro Bygg AB",
+  "author": "JR Pro Bygg AB",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/test.js",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist": "electron-builder --win --mac"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.18",
+    "docx": "^9.5.0",
+    "electron-updater": "^6.8.11",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "se.jrpro.narzedzia",
+    "productName": "JR PRO Bygg Narzedzia",
+    "copyright": "© JR Pro Bygg AB",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "JR PRO Bygg Narzedzia",
+      "language": "1045"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.business",
+      "identity": null
+    }
+  }
+}
