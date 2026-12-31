@@ -1,7 +1,7 @@
 {
   "name": "jr-pro-bygg-narzedzia",
   "productName": "JR PRO Bygg Narzedzia",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Narzędzia, wzory umów i pism – JR Pro Bygg AB",
   "author": "JR Pro Bygg AB",
   "main": "src/main/main.js",
